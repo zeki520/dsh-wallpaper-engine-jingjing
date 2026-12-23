@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 中文
 
-v0.2.4。为 DSH 壁纸引擎增加清爽背景、沉浸互动、透明竖排菜单及设置界面避让。
+v0.2.5。为 DSH 壁纸引擎增加清爽背景、沉浸互动、透明竖排菜单及设置界面避让。
 
 **请先下载原壁纸，并安装 DSH 壁纸引擎插件，再安装本扩展。**
 
@@ -35,7 +35,7 @@ dsh plugin --profile desktop add dsh-plugin-wallpaper-engine
 npm run prepare:wallpaper -- "D:/dsh壁纸/deepseek-companion-wallpaper/dist"
 npm run check
 npm pack --pack-destination "C:/Users/你的用户名/dsh-plugins"
-dsh plugin --profile desktop add "C:/Users/你的用户名/dsh-plugins/dsh-plugin-wallpaper-engine-jingjing-0.2.4.tgz"
+dsh plugin --profile desktop add "C:/Users/你的用户名/dsh-plugins/dsh-plugin-wallpaper-engine-jingjing-0.2.5.tgz"
 ```
 
 `prepare:wallpaper` 将本机壁纸复制进安装包并接入扩展适配器。仓库本身不含原壁纸素材。打包后不要移动/删除 `file:` 安装引用的 tgz；建议长期保存在统一插件目录。若未热加载，保存工作后重启 DSH。
@@ -58,7 +58,7 @@ dsh plugin --profile desktop add "C:/Users/你的用户名/dsh-plugins/dsh-plugi
 | DSH 壁纸引擎 | `dsh-plugin-wallpaper-engine >=1.5.4`，通过 peerDependencies 声明，不随本扩展打包 |
 | 原壁纸 | 先自行下载并构建，测试版本 1.4.4 |
 
-沉浸视图为独立实例，情绪不与背景同步；暂未桥接系统音乐；沉浸设置仅本次实例有效；配音受浏览器自动播放策略影响。菜单显示依赖主插件的层钩子与壁纸清单接口，未来版本接口变化可能需要适配。停止扩展会清理界面与资源服务，已复制的壁纸库工程保留。
+从首次进入沉浸模式开始，工作区和沉浸视图复用同一个实例，学习计时和喂饭进度连续保留；切换其他壁纸时暂停隐藏，再切回继续。暂未桥接系统音乐；沉浸设置仅本次实例有效；配音受浏览器自动播放策略影响。菜单显示依赖主插件的层钩子与壁纸清单接口，未来版本接口变化可能需要适配。停止扩展会清理界面与资源服务，已复制的壁纸库工程保留。
 
 ## 许可
 

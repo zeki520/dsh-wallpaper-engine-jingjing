@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-wallpaper-engine-jingjing",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "鲸鲸壁纸扩展：清爽背景与沉浸互动",
   "type": "module",
   "main": "lib/index.js",

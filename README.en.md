@@ -2,7 +2,7 @@
 
 English | [中文](README.md)
 
-v0.2.4. A clean background and native interactive companion view, with a translucent vertical menu and settings-aware controls.
+v0.2.5. A clean background and native interactive companion view, with a translucent vertical menu and settings-aware controls.
 
 **Download and build the original wallpaper, then install the DSH Wallpaper Engine plugin before installing this extension.**
 
@@ -30,7 +30,7 @@ dsh plugin --profile desktop add dsh-plugin-wallpaper-engine
 npm run prepare:wallpaper -- "D:/wallpapers/deepseek-companion-wallpaper/dist"
 npm run check
 npm pack --pack-destination "C:/Users/YOUR_NAME/dsh-plugins"
-dsh plugin --profile desktop add "C:/Users/YOUR_NAME/dsh-plugins/dsh-plugin-wallpaper-engine-jingjing-0.2.4.tgz"
+dsh plugin --profile desktop add "C:/Users/YOUR_NAME/dsh-plugins/dsh-plugin-wallpaper-engine-jingjing-0.2.5.tgz"
 ```
 
 The preparation script copies your local wallpaper and adds the adapter. This repository does not contain upstream media assets. Keep the installed tarball in a permanent plugin directory because the profile retains a `file:` reference. Save your work and restart DSH if hot loading does not occur. Wallpaper Engine itself does not need to run in the background; this extension targets the DSH window, not the Windows desktop.
@@ -43,7 +43,7 @@ The vertical menu stays open and provides return, text visibility, feeding, stud
 
 ## Limitations
 
-Immersion is a separate instance: emotions do not synchronize with the background. System music bridging is not implemented. Immersion settings last only for the current instance. Voice playback is subject to browser autoplay rules. Main-plugin layer hooks and inventory interfaces may require updates if upstream changes them. Disabling the extension cleans up its UI and local asset server; its copied wallpaper-library project remains.
+After the first immersive entry, the workspace background and immersive view share the same instance. Study timers and feeding progress continue across view changes. Selecting another wallpaper pauses and hides it; selecting Jingjing again resumes it. System music bridging is not implemented. Immersion settings last only for the current instance. Voice playback is subject to browser autoplay rules. Main-plugin layer hooks and inventory interfaces may require updates if upstream changes them. Disabling the extension cleans up its UI and local asset server; its copied wallpaper-library project remains.
 
 ## License
 
