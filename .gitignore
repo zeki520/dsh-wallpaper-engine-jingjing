@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+wallpaper/*
+!wallpaper/jingjing-adapter.js

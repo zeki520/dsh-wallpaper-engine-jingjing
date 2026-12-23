@@ -1,0 +1,22 @@
+import {access,cp,readFile,writeFile,readdir,realpath} from 'node:fs/promises';
+import {resolve,join,relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const root=fileURLToPath(new URL('../wallpaper/',import.meta.url));
+if(!process.argv[2])throw Error('Usage: npm run prepare:wallpaper -- <original wallpaper dist directory>');
+const source=await realpath(resolve(process.argv[2]));
+for(const name of ['index.html','app.js','project.json','assets/character/idle.png','LICENSE','ASSETS.md','THIRD_PARTY_NOTICES.md'])await access(join(source,name));
+if(source===await realpath(root))throw Error('Choose the original wallpaper dist, not this extension directory');
+const adapter=await readFile(join(root,'jingjing-adapter.js'));
+await cp(source,root,{recursive:true});
+await writeFile(join(root,'jingjing-adapter.js'),adapter);
+let html=await readFile(join(root,'index.html'),'utf8');
+if(!html.includes('src="jingjing-adapter.js"'))html=html.replace('</head>','<script src="jingjing-adapter.js" defer></script></head>');
+await writeFile(join(root,'index.html'),html);
+const project=JSON.parse(await readFile(join(root,'project.json'),'utf8'));
+if(project.type!=='web')throw Error('Expected a built web wallpaper project');
+project.title='鲸鲸 · 清爽背景（扩展包）';await writeFile(join(root,'project.json'),JSON.stringify(project,null,2)+'\n');
+const files=[];
+async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isSymbolicLink())throw Error('Symbolic links are not supported');if(e.isDirectory())await walk(p);else if(e.name!=='integrity.json'){const b=await readFile(p);files.push({file:relative(root,p).replaceAll('\\','/'),bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')});}}}
+await walk(root);files.sort((a,b)=>a.file.localeCompare(b.file));await writeFile(join(root,'integrity.json'),JSON.stringify({files},null,2)+'\n');
+console.log('Prepared local wallpaper assets. Do not commit or redistribute media without permission.');
